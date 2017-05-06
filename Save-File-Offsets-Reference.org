@@ -8,12 +8,12 @@ Save region overview:
 | Gold (Money)                 | 0x4690  | 32-bit value                  | 0x4                      |
 | Static Values                | 0x4694  | Array of bytes                | 0x8                      |
 | Story Data                   | 0x469C  | Array of bytes                | 0x4                      |
-| Monster Data                 | 0x46A0  | Array of 177 0x14 byte values | 20 * 177 = 3540 = 0xDD4  |
-| Yugi's Story Character Data  | 0x5474  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
-| Kaiba's Story Character Data | 0x54C4  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
-| Joey's Story Character Data  | 0x5514  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
-| Current Monster Assignments? | 0x5564  | Array of 10 0x4 byte values   | 4 * 10 = 40 = 0x28       |
-| Some sort of assembly?       | 0x558C  | Array of 5 0x4 byte values    | 4 * 5 = 20 = 0x14        |
+| Monster Data                 | 0x46A0  | Array of 177 0x14 byte values | 0xDD4                    |
+| Yugi's Story Character Data  | 0x5474  | Array of 10 0x8 byte values   | 0x50                     |
+| Kaiba's Story Character Data | 0x54C4  | Array of 10 0x8 byte values   | 0x50                     |
+| Joey's Story Character Data  | 0x5514  | Array of 10 0x8 byte values   | 0x50                     |
+| Current Monster Assignments? | 0x5564  | Array of 10 0x4 byte values   | 0x28                     |
+| Some sort of assembly?       | 0x558C  | Array of 5 0x4 byte values    | 0x14                     |
 
 Story data structure:
 
