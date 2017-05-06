@@ -13,7 +13,7 @@ Save region overview:
 | Kaiba's Story Character Data | 0x54C4  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
 | Joey's Story Character Data  | 0x5514  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
 | Current Monster Assignments? | 0x5564  | Array of 10 0x4 byte values   | 4 * 10 = 40 = 0x28       |
-| Some sort of assembly code?  | 0x558C  | Array of 5 0x4 byte values    | 4 * 5 = 20 = 0x14        |
+| Some sort of assembly?       | 0x558C  | Array of 5 0x4 byte values    | 4 * 5 = 20 = 0x14        |
 
 Story data structure:
 
