@@ -6,7 +6,8 @@ Save region overview:
 | Padding                      | 0x4440  | Array of bytes                | 0x50                     |
 | Items                        | 0x4490  | Array of bytes                | 0x200                    |
 | Gold (Money)                 | 0x4690  | 32-bit value                  | 0x4                      |
-| Static Values                | 0x4694  | Array of bytes                | 0x8                      |
+| Static Values                | 0x4694  | 32-bit value                  | 0x4                      |
+| Options                      | 0x4698  | 32-bit value                  | 0x4                      |
 | Story Data                   | 0x469C  | Array of bytes                | 0x4                      |
 | Monster Data                 | 0x46A0  | Array of 177 0x14 byte values | 0xDD4                    |
 | Yugi's Story Character Data  | 0x5474  | Array of 10 0x8 byte values   | 0x50                     |
@@ -19,5 +20,6 @@ Story data structure:
 
 | Region Name             | Structure                                                               | 
 |-------------------------+-------------------------------------------------------------------------+
-| Static Values           | Always 0x0000040B007F7F00                                               |
+| Static Values           | Always 0x0000040B                                                       |
+| Options                 | 00aabbcc, where a= BGM level, YY= SE level, ZZ= Swap Mode On/Off        |
 | Story Data              | XXYYZZ00, where XX= # stories done; YY= Story#; ZZ= Level# (zero-based) |
