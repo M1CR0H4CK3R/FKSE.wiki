@@ -1,5 +1,6 @@
 FK saves are either 0x6040 (24640 decimal) bytes (.gci files) or 0x6150 (24,912 decimal) bytes (.gcs files). Actual save data starts at 0x4440 (0x4550 for .gcs files) and ends at 0x55A0 (0x56B0 for .gcs files). For .gcs files, there is a 0x110 byte header applied to the beginning of the save, so add 0x110 to the Offset column values if your save is 0x6150 bytes.
-Save region overview:
+----------------------------------------------------------------------------------------
+* Save region overview:
 
 | Region Name                  | Offset  | Data Type                     | Section Length           |
 |------------------------------+---------+-------------------------------+--------------------------|
@@ -8,7 +9,7 @@ Save region overview:
 | Gold (Money)                 | 0x4690  | 32-bit value                  | 0x4                      |
 | Static Values                | 0x4694  | 32-bit value                  | 0x4                      |
 | Options                      | 0x4698  | 32-bit value                  | 0x4                      |
-| Story Data                   | 0x469C  | Array of bytes                | 0x4                      |
+| Story Data                   | 0x469C  | 32-bit value                  | 0x4                      |
 | Monster Data                 | 0x46A0  | Array of 177 0x14 byte values | 0xDD4                    |
 | Yugi's Story Character Data  | 0x5474  | Array of 10 0x8 byte values   | 0x50                     |
 | Kaiba's Story Character Data | 0x54C4  | Array of 10 0x8 byte values   | 0x50                     |
@@ -16,10 +17,29 @@ Save region overview:
 | Current Monster Assignments? | 0x5564  | Array of 10 0x4 byte values   | 0x28                     |
 | Some sort of assembly?       | 0x558C  | Array of 5 0x4 byte values    | 0x14                     |
 
-Story data structure:
+* Story data structure:
+
+Story data is preceded by a 2 things: a static value (0x0000040B), followed by the Options. Options are 32-bit, and are expressed as 3 bytes, with a zero placed beforehand. The first 2 values after the zero are, in order, for the current Background Music (BGM) volume level, and the Sound Efects (SFX) volume level. The last byte is for the 'Swap Mode' option, with 0 being On (default), and 1 being Off. 
+
+  
+
+The actual story data is only 3 bytes, plus an added zero for padding afterwards. The first byte is for how many stories (Yugi, Kaiba, or Joey) you have fully completed. The second byte is to tell whose story is currently being played: 0 = Yugi, 1 = Kaiba, and 2 = Joey. The last byte is the chapter number of the current story. It is zero-based, so Kaiba's Chapter 1, 'Hand of Fire', is actually enumerated as chapter 0. 
+
+  
+
+A simple table can be found below for reference.
 
 | Region Name             | Structure                                                               | 
 |-------------------------+-------------------------------------------------------------------------+
 | Static Values           | Always 0x0000040B                                                       |
-| Options                 | 00aabbcc, where a= BGM level, YY= SE level, ZZ= Swap Mode On/Off        |
+| Options                 | 00aabbcc, where a= BGM level, YY= SFX level, ZZ= Swap Mode On/Off       |
 | Story Data              | XXYYZZ00, where XX= # stories done; YY= Story#; ZZ= Level# (zero-based) |
+
+* Monster data structure:
+
+Each monster's data is 0x14 bytes long. It starts with what seems like a byte that determines Availability (it seems to be bit based), which I will document later once I figure out how they work. Next is the number of Action Points (Stars) that the monster has, expressed as one byte (see *Note 1* for more info on this byte).
+
+
+----------------------------------------------------------------------------------------
+** Notes
+*Note 1*: Changing this byte to a value that the monster can't naturally have will result in it going to the max it can have at the moment. Additionally, no monster can have more than 12 AP total. In order to have the maximum effect, make sure the monster in question is at least level 92 before editing the AP byte.
