@@ -1,5 +1,16 @@
 FK saves are either 0x6040 (24640 decimal) bytes (.gci files) or 0x6150 (24,912 decimal) bytes (.gcs files). Actual save data starts at 0x4440 (0x4550 for .gcs files) and ends at 0x55A0 (0x56B0 for .gcs files). For .gcs files, there is a 0x110 byte header applied to the beginning of the save, so add 0x110 to the Offset column values if your save is 0x6150 bytes.
 
+
+
+
+
+
+
+
+
+
+
+
 Save region overview:
 
 | Region Name                        | Offset (hex) | Data Type                     | Section Length (hex)     |
