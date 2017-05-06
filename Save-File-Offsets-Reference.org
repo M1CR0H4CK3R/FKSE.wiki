@@ -1,43 +1,23 @@
 FK saves are either 0x6040 (24640 decimal) bytes (.gci files) or 0x6150 (24,912 decimal) bytes (.gcs files). Actual save data starts at 0x4440 (0x4550 for .gcs files) and ends at 0x55A0 (0x56B0 for .gcs files). For .gcs files, there is a 0x110 byte header applied to the beginning of the save, so add 0x110 to the Offset column values if your save is 0x6150 bytes.
-.  
-
-.  
- 
-.  
-
-.  
-
-.  
-
-.  
-
-.  
-
-.  
-
-.  
-
-.  
-
 Save region overview:
 
-| Region Name                        | Offset (hex) | Data Type                     | Section Length (hex)     |
-|------------------------------------+--------------+-------------------------------+--------------------------|
-| Padding (4x 0x00FF + 4x 0x0000) x5 | 0x4440       | Array of bytes                | 0x50                     |
-| Items                              | 0x4490       | Array of bytes                | 0x200                    |
-| Gold (Money)                       | 0x4690       | 32-bit value                  | 0x4                      |
-| Static Values                      | 0x4694       | Array of bytes                | 0x8
-| Story Data                         | 0x469C       | Array of bytes                | 0x4                      |
-| Monster Data                       | 0x46A0       | Array of 177 0x14 byte values | 20 * 177 = 3540 = 0xDD4  |
-| Yugi's Story Character Data        | 0x5474       | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
-| Kaiba's Story Character Data       | 0x54C4       | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
-| Joey's Story Character Data        | 0x5514       | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
-| Current Monster Assignments?       | 0x5564       | Array of 10 0x4 byte values   | 4 * 10 = 40 = 0x28       |
-| Some sort of assembly code?        | 0x558C       | Array of 5 0x4 byte values    | 4 * 5 = 20 = 0x14        |
+| Region Name                   | Offset  | Data Type                     | Section Length (hex)     |
+|-------------------------------+---------+-------------------------------+--------------------------|
+| Padding                       | 0x4440  | Array of bytes                | 0x50                     |
+| Items                         | 0x4490  | Array of bytes                | 0x200                    |
+| Gold (Money)                  | 0x4690  | 32-bit value                  | 0x4                      |
+| Static Values                 | 0x4694  | Array of bytes                | 0x8                      |
+| Story Data                    | 0x469C  | Array of bytes                | 0x4                      |
+| Monster Data                  | 0x46A0  | Array of 177 0x14 byte values | 20 * 177 = 3540 = 0xDD4  |
+| Yugi's Story Character Data   | 0x5474  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
+| Kaiba's Story Character Data  | 0x54C4  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
+| Joey's Story Character Data   | 0x5514  | Array of 10 0x8 byte values   | 8 * 10 = 80 = 0x50       |
+| Current Monster Assignments?  | 0x5564  | Array of 10 0x4 byte values   | 4 * 10 = 40 = 0x28       |
+| Some sort of assembly code?   | 0x558C  | Array of 5 0x4 byte values    | 4 * 5 = 20 = 0x14        |
 
 Story data structure:
 
-| Region Name                        | Structure                                                               | 
-|------------------------------------+-------------------------------------------------------------------------+
-| Static Values                      | Always 0x0000040B007F7F00                                               |
-| Story Data                         | XXYYZZ00, where XX= # stories done; YY= Story#; ZZ= Level# (zero-based) |
+| Region Name              | Structure                                                               | 
+|--------------------------+-------------------------------------------------------------------------+
+| Static Values            | Always 0x0000040B007F7F00                                               |
+| Story Data               | XXYYZZ00, where XX= # stories done; YY= Story#; ZZ= Level# (zero-based) |
