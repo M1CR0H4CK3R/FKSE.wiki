@@ -44,7 +44,7 @@ Each monster's data is 0x14 bytes long. It starts with what seems like a byte th
 Another table summarizing this info can be found below.
 
 | Byte Number(s)   | Type of Data     | Description                                  |
-+------------------+------------------+----------------------------------------------+
+|------------------+------------------+----------------------------------------------|
 | 0x01             | Flags            | Determines assignment and availability       |
 | 0x02             | Monster AP       | Max is 12 (0xC)                              |
 | 0x03             | Unknown          | Monster movement speed, possibly?            |
