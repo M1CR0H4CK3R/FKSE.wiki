@@ -42,4 +42,4 @@ Each monster's data is 0x14 bytes long. It starts with what seems like a byte th
 
 ----------------------------------------------------------------------------------------
 ** Notes
-*Note 1*: Changing this byte to a value that the monster can't naturally have will result in it going to the max it can have at the moment. Additionally, no monster can have more than 12 AP total. In order to have the maximum effect, make sure the monster in question is at least level 92 before editing the AP byte.
+*Note 1*: Changing this byte to a value that the monster can't naturally have will result in it going to the max it can have at the moment. Additionally, no monster can have more than 12 AP total. In order to have the maximum effect, make sure the monster in question is at least level 92 before editing the AP byte. The only real way to make this change stick is to change the AP in-game with a cheat code, then save the game.
