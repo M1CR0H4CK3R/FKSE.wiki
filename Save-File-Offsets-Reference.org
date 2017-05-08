@@ -37,9 +37,27 @@ A simple table can be found below for reference.
 
 * Monster data structure:
 
-Each monster's data is 0x14 bytes long. It starts with what seems like a byte that determines Availability (it seems to be bit based), which I will document later once I figure out how they work. Next is the number of Action Points (Stars) that the monster has, expressed as one byte (see *Note 1* for more info on this byte).
+Each monster's data is 0x14 bytes long. It starts with what seems like a byte that determines Availability (it seems to be bit based), which I will document later once I figure out how they work. Next is the number of Action Points (Stars) that the monster has, expressed as one byte (see *Note 1* for more info on this byte). I still need to figure out what the third byte is used for (see Note 2 for more info). The fourth, fifth, and sixth bytes are the RGB values of the monster's orb color. The seventh and eighth bytes are the monster's max health, the ninth and tenth bytes are it's base ATK, the eleventh and twelfth bytes are it's base DEF, and the thirteenth and fourteenth bytes are it's EXP. Finally, the last 6 bytes are for the items currently equipped; they are organized into 3 groups of 2 bytes, with the first in each set being the ItemID, and the second being the quantity (note: if an item is not consumable, the quantity is always zero).
 
+  
+
+Another table summarizing this info can be found below.
+
+| Byte Number(s)   | Type of Data     | Description                                  |
++------------------+------------------+----------------------------------------------+
+| 0x01             | Flags            | Determines assignment and availability       |
+| 0x02             | Monster AP       | Max is 12 (0xC)                              |
+| 0x03             | Unknown          | Monster movement speed, possibly?            |
+| 0x04 - 0x06      | RGB Color of Orb | If Orb matches character's, stat boost given |
+| 0x07 - 0x08      | Monster Max HP   | Max is 9999 (0x270F)                         |
+| 0x09 - 0x0A      | Monster Base ATK | Max is 9999 (0x270F)                         |
+| 0x0B - 0x0C      | Monster Base DEF | Max is 9999 (0x270F)                         |
+| 0x0D - 0x0E      | Monster EXP      | Max is 65535 (0xFFFF)                        |
+| 0x0F, 0x11, 0x13 | ItemID           | Last used ID is 0x39 - Shock Shell           |
+| 0x10, 0x12, 0x14 | Item Quantity    | Is zero if item isn't consumable             |
 
 ----------------------------------------------------------------------------------------
 ** Notes
 *Note 1*: Changing this byte to a value that the monster can't naturally have will result in it going to the max it can have at the moment. Additionally, no monster can have more than 12 AP total. In order to have the maximum effect, make sure the monster in question is at least level 92 before editing the AP byte. The only real way to make this change stick is to change the AP in-game with a cheat code, then save the game.
+
+*Note 2*: I originally thought that the 3rd byte is for the 'strobe' effect intensity of the orb, but that does not appear to be the case. For most monsters it's 0x82, but never seems to change; it might be the monster's movement speed in the field.
